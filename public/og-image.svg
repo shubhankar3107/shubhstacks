@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#FAFAFA"/>
+  <rect width="1200" height="630" fill="url(#dots)" opacity="0.65"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Brand Mark -->
+  <rect x="116" y="120" width="44" height="44" rx="11" fill="#0F172A"/>
+  <path d="M128 138L138 132.5L148 138L138 143.5L128 138Z" fill="#2563EB"/>
+  <path d="M128 144L138 149.5L148 144" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 150L138 155.5L148 150" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="176" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#0F172A">shubh_stacks</text>
+
+  <!-- Availability pill -->
+  <rect x="820" y="122" width="260" height="38" rx="19" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <circle cx="844" cy="141" r="5" fill="#059669"/>
+  <text x="860" y="147" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#047857">Shubhankar Singh · Global</text>
+
+  <!-- Headline -->
+  <text x="116" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" fill="#0F172A">Product Demos That Convert.</text>
+  <text x="116" y="352" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" fill="#2563EB">Automations That Scale.</text>
+
+  <!-- Subtitle -->
+  <text x="116" y="422" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="400" fill="#475569">Technical SaaS video ads &amp; production no-code / Python workflows.</text>
+
+  <!-- Bottom badges -->
+  <rect x="116" y="472" width="168" height="44" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="200" y="501" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" font-weight="600" fill="#1D4ED8">SaaS UGC</text>
+
+  <rect x="302" y="472" width="198" height="44" rx="10" fill="#F4F4F5" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="401" y="501" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" font-weight="600" fill="#0F172A">n8n / Make</text>
+
+  <rect x="518" y="472" width="218" height="44" rx="10" fill="#F4F4F5" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="627" y="501" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" font-weight="600" fill="#0F172A">Python / APIs</text>
+
+  <text x="1080" y="501" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" font-weight="500" fill="#64748B">bytebyshubh@gmail.com</text>
+</svg>

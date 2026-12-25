@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BuildCard from '../components/BuildCard.astro';
+import { builds } from '../data/builds';
+import { stackBuckets } from '../data/stack';
+---
+
+<BaseLayout
+  title="Technical & No-Code Automation Builds — shubh_stacks"
+  description="Production-style automation architectures built with n8n, Make.com, Webhooks, Python, and LLM APIs—complete with deterministic guards and approval gates."
+>
+  <section class="relative overflow-hidden border-b border-white/60">
+    <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-18 lg:px-8">
+      <p class="hero-enter font-mono text-xs font-semibold uppercase tracking-wider text-accent" style="--delay: 0ms;">
+        AUTOMATION ARCHITECTURE
+      </p>
+      <h1 class="hero-enter mt-2 max-w-3xl text-3xl font-extrabold text-ink sm:text-5xl" style="--delay: 60ms;">
+        Technical &amp; No-Code Builds
+      </h1>
+      <p class="hero-enter mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg" style="--delay: 120ms;">
+        Split every workflow into a <strong class="font-semibold text-ink">deterministic backbone</strong> (validation, deduplication, routing) and a <strong class="font-semibold text-ink">cognitive AI layer</strong> (classification, synthesis)—never fragile prompt chains.
+      </p>
+    </div>
+  </section>
+
+  <!-- Expanded Builds -->
+  <section class="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6 lg:px-8">
+    {builds.map((build, i) => <BuildCard build={build} expanded={true} delayMs={i * 90} />)}
+
+    <!-- Core Tooling Summary -->
+    <div class="spotlight-card mt-12 rounded-2xl p-6 sm:p-8" data-spotlight data-reveal>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-sm">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+            Core Stack
+          </p>
+          <h2 class="mt-1.5 text-xl font-bold text-ink">
+            9 Tools Across Automation, Code &amp; Ops
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Chosen for reliability, low recurring overhead, and easy handoff to your internal team.
+          </p>
+        </div>
+
+        <div class="grid flex-1 gap-5 sm:grid-cols-3">
+          {
+            stackBuckets.map((bucket) => (
+              <div class="space-y-2">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+                  {bucket.label}
+                </p>
+                <ul class="space-y-1.5">
+                  {bucket.items.map((tool) => (
+                    <li class="rounded-lg border border-border bg-surface-subtle px-3 py-1.5 font-mono text-xs font-medium text-ink">
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+        <p class="text-sm text-ink-muted">
+          Have a messy manual workflow between your forms, CRM, or content ops?
+        </p>
+        <a
+          href="/contact?package=automation-sprint#quote-form"
+          class="arrow-nudge inline-flex items-center gap-1.5 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Scope a Build Sprint
+          <span class="arrow-icon" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

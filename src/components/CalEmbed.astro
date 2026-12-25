@@ -1,0 +1,84 @@
+---
+import { siteConfig } from '../config/site';
+
+const calLink = siteConfig.integrations.calLink.trim();
+const hasCalLink = calLink.length > 0;
+const bookingUrl = `https://cal.com/${calLink}`;
+---
+
+<div id="calendar" class="spotlight-card scroll-mt-24 rounded-2xl p-6 sm:p-7" data-spotlight>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+      Option B · Optional Live Call
+    </p>
+    <span class="rounded-full border border-emerald-200 bg-success-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-success">
+      15 Min · Free
+    </span>
+  </div>
+
+  <h2 class="mt-2 text-2xl font-bold text-ink">Book a 15-Min Discovery Call</h2>
+  <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+    Quick fit check on product angle, ad rights, or automation scope.
+  </p>
+
+  <div class="glass-inset relative mt-5 flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-xl border border-border-strong p-6 text-center sm:p-8">
+    <div class="dot-grid-fade pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+    <div class="relative max-w-sm space-y-5">
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-200 bg-accent-soft text-accent">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-base font-bold text-ink">Live Availability on Cal.com</p>
+        <p class="text-xs leading-relaxed text-ink-muted">
+          Auto-converts to your local timezone with instant calendar confirmation—no back-and-forth emails.
+        </p>
+      </div>
+
+      <ul class="mx-auto grid gap-2 text-left text-xs text-ink-muted">
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-success" aria-hidden="true">✓</span>
+          <span>15-minute scope &amp; creative fit check</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-success" aria-hidden="true">✓</span>
+          <span>Global timezones detected automatically</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-success" aria-hidden="true">✓</span>
+          <span>Zero sales pitch—clear next steps &amp; quote</span>
+        </li>
+      </ul>
+
+      {hasCalLink ? (
+        <a
+          href={bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="arrow-nudge inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Pick a 15-Min Slot on Cal.com
+          <span class="arrow-icon" aria-hidden="true">↗</span>
+        </a>
+      ) : (
+        <a
+          href={`mailto:${siteConfig.email}?subject=${encodeURIComponent('15-Min Discovery Call — shubh_stacks')}`}
+          class="arrow-nudge inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Email to Schedule a Slot
+          <span class="arrow-icon" aria-hidden="true">→</span>
+        </a>
+      )}
+
+      <p class="font-mono text-[11px] text-ink-subtle">
+        Prefer email?{' '}
+        <a href={`mailto:${siteConfig.email}`} class="underline underline-offset-2 hover:text-ink">
+          {siteConfig.email}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,267 @@
+---
+import { demos } from '../data/demos';
+
+const serializedDemos = JSON.stringify(demos);
+---
+
+<div
+  id="video-lightbox"
+  class="lightbox-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lightbox-title"
+  aria-hidden="true"
+>
+  <div
+    class="lightbox-panel relative isolate flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-2xl md:flex-row"
+  >
+    <!-- Close button -->
+    <button
+      type="button"
+      id="lightbox-close"
+      class="absolute top-3.5 right-3.5 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white/95 text-ink shadow-xs transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      aria-label="Close demo preview"
+    >
+      <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6l-12 12" />
+      </svg>
+    </button>
+
+    <!-- Left: 9:16 Player OR Storyboard Frame -->
+    <div class="flex shrink-0 items-center justify-center bg-surface-subtle p-5 md:w-[340px]">
+      <div
+        id="lightbox-media-slot"
+        class="relative flex aspect-[9/16] max-h-[62dvh] w-full max-w-[270px] flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white shadow-sm md:max-h-[76dvh]"
+      >
+        <!-- Populated dynamically via script -->
+      </div>
+    </div>
+
+    <!-- Right: Strategy, Hook & CTA -->
+    <div class="flex flex-1 flex-col overflow-y-auto p-6 sm:p-7">
+      <div class="flex flex-wrap items-center gap-2 pr-8">
+        <span class="rounded-full border border-amber-200 bg-amber-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-amber">
+          Spec Concept
+        </span>
+        <span id="lightbox-funnel" class="rounded-full border border-blue-200 bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
+          TOFU
+        </span>
+        <span id="lightbox-duration" class="font-mono text-[11px] text-ink-subtle">35s · 9:16</span>
+      </div>
+
+      <p id="lightbox-product" class="mt-4 font-mono text-xs font-semibold uppercase tracking-wider text-ink-subtle"></p>
+      <h3 id="lightbox-title" class="mt-1 text-xl font-bold text-ink sm:text-2xl"></h3>
+      <p id="lightbox-summary" class="mt-2.5 text-sm leading-relaxed text-ink-muted"></p>
+
+      <div class="mt-5 rounded-xl border border-border bg-surface-subtle/70 p-4">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+          0–3s Spoken Hook
+        </p>
+        <p id="lightbox-hook" class="mt-1.5 text-sm font-medium leading-relaxed text-ink"></p>
+      </div>
+
+      <div class="mt-5">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+          Video Beat Breakdown
+        </p>
+        <ol id="lightbox-beats" class="mt-2.5 space-y-2.5 text-sm"></ol>
+      </div>
+
+      <div class="mt-auto flex flex-wrap gap-3 pt-6">
+        <a
+          href="/contact?package=three-hook-pack#quote-form"
+          class="arrow-nudge inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Request Similar Hook
+          <span class="arrow-icon" aria-hidden="true">→</span>
+        </a>
+        <button
+          type="button"
+          id="lightbox-dismiss"
+          class="inline-flex items-center rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="demo-catalog-data" type="application/json" set:html={serializedDemos} />
+
+<script>
+  interface StoryboardBeat {
+    time: string;
+    detail: string;
+  }
+
+  interface DemoEntry {
+    id: string;
+    product: string;
+    funnelStage: string;
+    angleTag: string;
+    formatTag: string;
+    durationSec: number;
+    title: string;
+    summary: string;
+    hookLine: string;
+    storyboardSteps: StoryboardBeat[];
+    videoSrc: string;
+    posterSrc: string;
+    hasVideoAsset: boolean;
+  }
+
+  let lastTrigger: HTMLElement | null = null;
+
+  function getCatalog(): DemoEntry[] {
+    const el = document.getElementById('demo-catalog-data');
+    if (!el?.textContent) return [];
+    try {
+      return JSON.parse(el.textContent) as DemoEntry[];
+    } catch {
+      return [];
+    }
+  }
+
+  function closeLightbox(): void {
+    const modal = document.getElementById('video-lightbox');
+    const slot = document.getElementById('lightbox-media-slot');
+    if (!modal || !modal.classList.contains('is-open')) return;
+
+    const video = slot?.querySelector('video');
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastTrigger) {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
+  }
+
+  function openLightbox(demoId: string, trigger: HTMLElement): void {
+    const catalog = getCatalog();
+    const demo = catalog.find((d) => d.id === demoId);
+    const modal = document.getElementById('video-lightbox');
+    const slot = document.getElementById('lightbox-media-slot');
+    if (!demo || !modal || !slot) return;
+
+    lastTrigger = trigger;
+
+    const setText = (id: string, value: string) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = value;
+    };
+
+    setText('lightbox-funnel', demo.funnelStage);
+    setText('lightbox-duration', `${demo.durationSec}s · 9:16`);
+    setText('lightbox-product', `${demo.product} · ${demo.angleTag} · ${demo.formatTag}`);
+    setText('lightbox-title', demo.title);
+    setText('lightbox-summary', demo.summary);
+    setText('lightbox-hook', demo.hookLine);
+
+    const beatsEl = document.getElementById('lightbox-beats');
+    if (beatsEl) {
+      beatsEl.replaceChildren();
+      demo.storyboardSteps.forEach((beat) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-3 rounded-lg border border-border bg-white p-2.5';
+        const time = document.createElement('span');
+        time.className = 'shrink-0 rounded bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-accent';
+        time.textContent = beat.time;
+        const text = document.createElement('span');
+        text.className = 'text-xs leading-relaxed text-ink-muted';
+        text.textContent = beat.detail;
+        li.append(time, text);
+        beatsEl.appendChild(li);
+      });
+    }
+
+    slot.replaceChildren();
+    if (demo.hasVideoAsset) {
+      const video = document.createElement('video');
+      video.src = demo.videoSrc;
+      video.poster = demo.posterSrc;
+      video.controls = true;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.className = 'h-full w-full object-cover';
+      slot.appendChild(video);
+    } else {
+      const wrap = document.createElement('div');
+      wrap.className = 'dot-grid flex h-full w-full flex-col justify-between bg-gradient-to-b from-slate-50 via-white to-blue-50/50 p-5';
+
+      const top = document.createElement('div');
+      top.className = 'flex items-center justify-between';
+      const chip = document.createElement('span');
+      chip.className = 'rounded-full border border-blue-200 bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent';
+      chip.textContent = '9:16 PREVIEW';
+      const prod = document.createElement('span');
+      prod.className = 'font-mono text-[11px] font-semibold text-ink';
+      prod.textContent = demo.product;
+      top.append(chip, prod);
+
+      const mid = document.createElement('div');
+      mid.className = 'my-auto space-y-3 rounded-xl border border-border bg-white p-4 text-left shadow-xs';
+      const label = document.createElement('p');
+      label.className = 'font-mono text-[10px] font-semibold uppercase tracking-wider text-amber';
+      label.textContent = 'Recording In Production';
+      const heading = document.createElement('p');
+      heading.className = 'text-sm font-bold leading-snug text-ink';
+      heading.textContent = demo.title;
+      const note = document.createElement('p');
+      note.className = 'text-[11px] leading-relaxed text-ink-muted';
+      note.textContent = 'Final compressed MP4 drops in here post-filming. Review the exact spoken hook & 3-beat storyboard on the right.';
+      mid.append(label, heading, note);
+
+      const bot = document.createElement('div');
+      bot.className = 'flex items-center justify-between border-t border-border pt-3 font-mono text-[10px] text-ink-subtle';
+      const dur = document.createElement('span');
+      dur.textContent = `Duration: ${demo.durationSec}s`;
+      const fmt = document.createElement('span');
+      fmt.textContent = demo.funnelStage;
+      bot.append(dur, fmt);
+
+      wrap.append(top, mid, bot);
+      slot.appendChild(wrap);
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lightbox-close')?.focus();
+  }
+
+  function bindLightbox(): void {
+    const modal = document.getElementById('video-lightbox');
+    if (!modal || modal.dataset.bound === 'true') return;
+    modal.dataset.bound = 'true';
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      const trigger = target.closest<HTMLElement>('[data-demo-open]');
+      if (trigger?.dataset.demoOpen) {
+        openLightbox(trigger.dataset.demoOpen, trigger);
+        return;
+      }
+
+      if (target === modal || target.closest('#lightbox-close') || target.closest('#lightbox-dismiss')) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    document.addEventListener('astro:before-swap', closeLightbox);
+  }
+
+  document.addEventListener('astro:page-load', bindLightbox);
+</script>

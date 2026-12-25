@@ -1,0 +1,82 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Send Your Product URL',
+    detail:
+      'Share your app link, ideal buyer, and goal (paid social ads, onboarding walkthrough, or backend automation).',
+  },
+  {
+    num: '02',
+    title: 'Approve Hook & Scope',
+    detail:
+      'Review the exact 0–3s script hooks—or workflow architecture diagram—before production starts.',
+  },
+  {
+    num: '03',
+    title: '48–72 Hr Delivery',
+    detail:
+      'Receive ready-to-run 9:16 exports (captioned + clean raw files) or documented automation builds.',
+  },
+];
+
+const commitments = [
+  'Fluent English Delivery',
+  'Native Phone + UI Clarity',
+  '1 Free Revision Round',
+  'Zero AI-Avatar Slop',
+];
+---
+
+<section id="process" class="glass-band border-y py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+        03 / HOW IT WORKS
+      </p>
+      <h2 class="mt-2 text-3xl font-bold text-ink sm:text-4xl">
+        Simple Process. Zero Guesswork.
+      </h2>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        steps.map((step, i) => (
+          <div
+            class="spotlight-card rounded-2xl p-6"
+            data-spotlight
+            data-reveal
+            style={`--delay: ${i * 70}ms;`}
+          >
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200 bg-accent-soft font-mono text-xs font-bold text-accent">
+              {step.num}
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-ink">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Operational Commitments Strip -->
+    <div
+      class="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface-subtle/70 px-5 py-4"
+      data-reveal
+      style="--delay: 180ms;"
+    >
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+        Included Commitments
+      </span>
+      <ul class="flex flex-wrap gap-2">
+        {
+          commitments.map((item) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-ink shadow-xs">
+              <span class="text-success" aria-hidden="true">✓</span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

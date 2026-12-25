@@ -1,0 +1,75 @@
+---
+import type { PackageItem } from '../data/packages';
+
+interface Props {
+  pkg: PackageItem;
+  delayMs?: number;
+}
+
+const { pkg, delayMs = 0 } = Astro.props;
+---
+
+<article
+  class:list={[
+    'spotlight-card flex h-full flex-col rounded-2xl p-6',
+    pkg.featured && 'ring-1 ring-blue-300/80',
+  ]}
+  data-spotlight
+  data-reveal
+  style={`--delay: ${delayMs}ms;`}
+>
+  <div class="flex min-h-[26px] items-center justify-between gap-2">
+    {pkg.badge ? (
+      <span class="rounded-full border border-blue-200 bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+        {pkg.badge}
+      </span>
+    ) : (
+      <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+        Custom Quote
+      </span>
+    )}
+    <span class="font-mono text-[11px] text-ink-subtle">{pkg.turnaround}</span>
+  </div>
+
+  <h3 class="mt-3 text-xl font-bold text-ink">{pkg.name}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-ink-muted">{pkg.tagline}</p>
+
+  <div class="my-5 border-t border-border" />
+
+  <ul class="space-y-2.5 text-sm text-ink-muted">
+    {
+      pkg.deliverables.map((item) => (
+        <li class="flex items-start gap-2.5">
+          <svg
+            class="mt-0.5 h-4 w-4 shrink-0 text-success"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.35a1 1 0 0 1-1.42.005L3.29 9.35a1 1 0 1 1 1.42-1.41l4.035 4.006 6.545-6.63a1 1 0 0 1 1.414-.026Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-auto pt-6">
+    <a
+      href={`/contact?package=${pkg.slug}#quote-form`}
+      class:list={[
+        'arrow-nudge inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2',
+        pkg.featured
+          ? 'bg-accent text-white shadow-xs hover:bg-accent-hover'
+          : 'border border-border bg-white text-ink hover:border-border-strong hover:bg-surface-subtle',
+      ]}
+    >
+      {pkg.ctaLabel}
+      <span class="arrow-icon" aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

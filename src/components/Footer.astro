@@ -1,0 +1,99 @@
+---
+import { siteConfig } from '../config/site';
+
+const year = new Date().getFullYear();
+
+const socialLinks = [
+  { label: 'YouTube', href: siteConfig.socials.youtube },
+  { label: 'Instagram', href: siteConfig.socials.instagram },
+  { label: 'LinkedIn', href: siteConfig.socials.linkedin },
+  { label: 'Facebook', href: siteConfig.socials.facebook },
+  { label: 'Email', href: `mailto:${siteConfig.email}` },
+];
+---
+
+<footer class="glass-band mt-20 border-t">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <!-- Brand info -->
+      <div class="space-y-2.5">
+        <a href="/" class="inline-flex items-center gap-2 font-mono text-sm font-semibold text-ink">
+          <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
+          <span>{siteConfig.brand}</span>
+        </a>
+        <p class="text-sm text-ink-muted">
+          {siteConfig.name} · {siteConfig.location}
+        </p>
+        <p class="inline-flex items-center gap-2 text-xs font-medium text-success">
+          <span class="relative flex h-2 w-2">
+            <span class="status-dot-ring absolute inline-flex h-full w-full rounded-full bg-success"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-success"></span>
+          </span>
+          {siteConfig.availability}
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="flex flex-wrap gap-x-14 gap-y-6 text-sm">
+        <div class="space-y-2.5">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+            Pages
+          </p>
+          <ul class="space-y-1.5">
+            {
+              siteConfig.nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="text-ink-muted transition-colors hover:text-ink"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+            Connect
+          </p>
+          <ul class="space-y-1.5">
+            {
+              socialLinks.map((social) => (
+                <li>
+                  {social.href ? (
+                    <a
+                      href={social.href}
+                      target={social.href.startsWith('http') ? '_blank' : undefined}
+                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      class="text-ink-muted transition-colors hover:text-accent"
+                    >
+                      {social.label}
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      class="inline-flex items-center gap-1.5 text-ink-subtle/80"
+                    >
+                      {social.label}
+                      <span class="rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] leading-none text-ink-subtle">
+                        Soon
+                      </span>
+                    </span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {siteConfig.name} ({`@${siteConfig.brand}`})</p>
+      <p class="font-mono">{siteConfig.email}</p>
+    </div>
+  </div>
+</footer>

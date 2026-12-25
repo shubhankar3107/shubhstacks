@@ -1,0 +1,289 @@
+---
+import { siteConfig } from '../config/site';
+import { packageOptions } from '../data/packages';
+
+const web3formsKey = siteConfig.integrations.web3formsKey;
+---
+
+<div id="quote-form" class="spotlight-card scroll-mt-24 rounded-2xl p-6 sm:p-7" data-spotlight>
+  <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+    Option A · Zero-Call Async Brief
+  </p>
+  <h2 class="mt-2 text-2xl font-bold text-ink">Get a Free 20s Hook Idea</h2>
+  <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+    Drop your app URL—no call needed. I'll send a custom 20-second hook idea or workflow scope within 24 hours.
+  </p>
+
+  <form
+    id="inquiry-form"
+    data-web3forms-key={web3formsKey}
+    data-fallback-email={siteConfig.email}
+    class="mt-6 space-y-4"
+    novalidate
+  >
+    <input type="hidden" name="access_key" value={web3formsKey} />
+    <input type="hidden" name="subject" value="New Inquiry — shubh_stacks Portfolio" />
+    <input type="hidden" name="from_name" value="shubh_stacks Portfolio" />
+    <!-- Spam honeypot -->
+    <input
+      type="checkbox"
+      name="botcheck"
+      class="hidden"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="inquiry-name" class="block text-xs font-semibold text-ink">
+          Your Name <span class="text-accent">*</span>
+        </label>
+        <input
+          id="inquiry-name"
+          name="name"
+          type="text"
+          required
+          placeholder="Alex Rivera"
+          class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/92 px-3.5 py-2.5 text-sm text-ink shadow-xs placeholder:text-ink-subtle/75 transition-colors focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/25"
+        />
+      </div>
+
+      <div>
+        <label for="inquiry-email" class="block text-xs font-semibold text-ink">
+          Work Email <span class="text-accent">*</span>
+        </label>
+        <input
+          id="inquiry-email"
+          name="email"
+          type="email"
+          required
+          placeholder="alex@company.com"
+          class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/92 px-3.5 py-2.5 text-sm text-ink shadow-xs placeholder:text-ink-subtle/75 transition-colors focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/25"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="inquiry-url" class="block text-xs font-semibold text-ink">
+        Product / Website URL <span class="text-accent">*</span>
+      </label>
+      <input
+        id="inquiry-url"
+        name="product_url"
+        type="url"
+        required
+        placeholder="https://yourproduct.com"
+        class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/92 px-3.5 py-2.5 text-sm text-ink shadow-xs placeholder:text-ink-subtle/75 transition-colors focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/25"
+      />
+    </div>
+
+    <div>
+      <label for="inquiry-package" class="block text-xs font-semibold text-ink">
+        What are you looking for?
+      </label>
+      <select
+        id="inquiry-package"
+        name="package"
+        class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/92 px-3.5 py-2.5 text-sm text-ink shadow-xs transition-all focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/25"
+      >
+        {packageOptions.map((opt) => <option value={opt.value}>{opt.label}</option>)}
+      </select>
+    </div>
+
+    <div>
+      <label for="inquiry-message" class="block text-xs font-semibold text-ink">
+        Brief Goal &amp; Audience <span class="text-accent">*</span>
+      </label>
+      <textarea
+        id="inquiry-message"
+        name="message"
+        rows="4"
+        required
+        placeholder="Tell me your target user, channel (Meta/Shorts/LinkedIn), or workflow bottleneck..."
+        class="mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white/92 px-3.5 py-2.5 text-sm text-ink shadow-xs placeholder:text-ink-subtle/75 transition-colors focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/25"
+      ></textarea>
+    </div>
+
+    <!-- Status Banner -->
+    <div id="inquiry-status" class="hidden rounded-xl border p-3.5 text-sm" role="status" aria-live="polite"></div>
+
+    <button
+      type="submit"
+      id="inquiry-submit"
+      class="arrow-nudge inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65"
+    >
+      <svg
+        id="inquiry-spinner"
+        class="hidden h-4 w-4 animate-spin"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" />
+        <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z" />
+      </svg>
+      <span id="inquiry-submit-label">Send Brief</span>
+      <span id="inquiry-submit-arrow" class="arrow-icon" aria-hidden="true">→</span>
+    </button>
+
+    <p class="text-center text-xs text-ink-subtle">
+      No spam. Replies go straight to <span class="font-mono text-ink-muted">{siteConfig.email}</span> within 24 hours.
+    </p>
+  </form>
+</div>
+
+<script>
+  function preselectPackage(): void {
+    const select = document.getElementById('inquiry-package') as HTMLSelectElement | null;
+    if (!select) return;
+    const params = new URLSearchParams(window.location.search);
+    const pkg = params.get('package');
+    if (!pkg) return;
+
+    const match = Array.from(select.options).find((o) => o.value === pkg);
+    if (match) {
+      select.value = pkg;
+      select.classList.add('ring-2', 'ring-accent/35', 'border-accent', 'bg-accent-soft/40');
+      window.setTimeout(() => {
+        select.classList.remove('ring-2', 'ring-accent/35', 'border-accent', 'bg-accent-soft/40');
+      }, 1800);
+    }
+  }
+
+  function showStatus(
+    box: HTMLElement,
+    tone: 'success' | 'error' | 'info',
+    message: string,
+    mailtoHref?: string
+  ): void {
+    box.replaceChildren();
+    box.className = 'rounded-xl border p-3.5 text-sm';
+
+    if (tone === 'success') {
+      box.classList.add('border-emerald-200', 'bg-success-soft', 'text-emerald-900');
+    } else if (tone === 'error') {
+      box.classList.add('border-red-200', 'bg-red-50', 'text-red-900');
+    } else {
+      box.classList.add('border-blue-200', 'bg-accent-soft', 'text-slate-900');
+    }
+
+    const p = document.createElement('p');
+    p.textContent = message;
+    box.appendChild(p);
+
+    if (mailtoHref) {
+      const a = document.createElement('a');
+      a.href = mailtoHref;
+      a.className = 'mt-2 inline-flex font-semibold text-accent underline underline-offset-2 hover:text-accent-hover';
+      a.textContent = 'Open pre-filled email draft →';
+      box.appendChild(a);
+    }
+  }
+
+  function bindInquiryForm(): void {
+    preselectPackage();
+
+    const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const statusBox = document.getElementById('inquiry-status');
+    const submitBtn = document.getElementById('inquiry-submit') as HTMLButtonElement | null;
+    const spinner = document.getElementById('inquiry-spinner');
+    const label = document.getElementById('inquiry-submit-label');
+    const arrow = document.getElementById('inquiry-submit-arrow');
+
+    const setBusy = (busy: boolean) => {
+      if (submitBtn) submitBtn.disabled = busy;
+      spinner?.classList.toggle('hidden', !busy);
+      arrow?.classList.toggle('hidden', busy);
+      if (label) label.textContent = busy ? 'Sending...' : 'Send Brief';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!statusBox) return;
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        showStatus(statusBox, 'error', 'Please complete all required fields with a valid email and URL.');
+        return;
+      }
+
+      const data = new FormData(form);
+      // Silently ignore bots tripping the honeypot
+      if (data.get('botcheck')) {
+        form.reset();
+        return;
+      }
+
+      const accessKey = (form.dataset.web3formsKey || '').trim();
+      const fallbackEmail = form.dataset.fallbackEmail || 'bytebyshubh@gmail.com';
+      const name = String(data.get('name') || '');
+      const email = String(data.get('email') || '');
+      const productUrl = String(data.get('product_url') || '');
+      const pkg = String(data.get('package') || '');
+      const message = String(data.get('message') || '');
+
+      const mailtoBody = [
+        `Name: ${name}`,
+        `Work Email: ${email}`,
+        `Product URL: ${productUrl}`,
+        `Interested Package: ${pkg}`,
+        '',
+        message,
+      ].join('\n');
+      const mailtoHref = `mailto:${fallbackEmail}?subject=${encodeURIComponent(
+        `Inquiry (${pkg}) — ${name}`
+      )}&body=${encodeURIComponent(mailtoBody)}`;
+
+      if (!accessKey) {
+        showStatus(
+          statusBox,
+          'info',
+          `Direct form key isn't connected yet—click below to send your brief straight to ${fallbackEmail}.`,
+          mailtoHref
+        );
+        return;
+      }
+
+      setBusy(true);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+        });
+        const json = (await res.json()) as { success?: boolean; message?: string };
+        if (res.ok && json.success) {
+          showStatus(
+            statusBox,
+            'success',
+            "Brief received — thanks! I'll review your product and reply within 24 hours."
+          );
+          form.reset();
+          preselectPackage();
+        } else {
+          showStatus(
+            statusBox,
+            'error',
+            `Couldn't submit automatically right now—click below to send your brief directly to ${fallbackEmail}.`,
+            mailtoHref
+          );
+        }
+      } catch {
+        showStatus(
+          statusBox,
+          'error',
+          `Couldn't reach the form service right now—click below to send your brief directly to ${fallbackEmail}.`,
+          mailtoHref
+        );
+      } finally {
+        setBusy(false);
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindInquiryForm);
+</script>

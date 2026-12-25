@@ -1,0 +1,107 @@
+---
+import type { DemoItem } from '../data/demos';
+
+interface Props {
+  demo: DemoItem;
+  delayMs?: number;
+  showHookNote?: boolean;
+}
+
+const { demo, delayMs = 0, showHookNote = false } = Astro.props;
+
+const funnelColors: Record<DemoItem['funnelStage'], string> = {
+  TOFU: 'border-blue-200 bg-accent-soft text-accent',
+  MOFU: 'border-indigo-200 bg-indigo-50 text-indigo-700',
+  BOFU: 'border-emerald-200 bg-success-soft text-success',
+};
+---
+
+<article
+  class="spotlight-card flex h-full flex-col rounded-2xl p-5"
+  data-spotlight
+  data-reveal
+  data-funnel={demo.funnelStage}
+  style={`--delay: ${delayMs}ms;`}
+>
+  <!-- Visual Preview Frame -->
+  <button
+    type="button"
+    data-demo-open={demo.id}
+    class="group relative mb-5 flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-gradient-to-br from-slate-50 via-white to-blue-50/40 p-4 text-left transition-colors hover:border-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+    aria-label={`Open ${demo.product} demo preview: ${demo.title}`}
+  >
+    {demo.hasVideoAsset ? (
+      <img
+        src={demo.posterSrc}
+        alt={`${demo.product} spec demo thumbnail`}
+        class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        loading="lazy"
+      />
+    ) : (
+      <div class="dot-grid-fade pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+    )}
+
+    <div class="relative flex flex-wrap items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-amber">
+        Spec Concept
+      </span>
+      <span class="rounded-full border border-border bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink-muted backdrop-blur-xs">
+        9:16 · {demo.durationSec}s
+      </span>
+    </div>
+
+    <!-- Centered Play / Storyboard Trigger -->
+    <div class="relative my-auto flex flex-col items-center justify-center py-3">
+      <span class="flex h-12 w-12 items-center justify-center rounded-full border border-blue-200 bg-white text-accent shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:bg-accent group-hover:text-white">
+        <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
+        </svg>
+      </span>
+      <span class="mt-2 font-mono text-[11px] font-medium text-ink-subtle">
+        {demo.hasVideoAsset ? 'Play 9:16 Demo' : 'Preview Hook Storyboard'}
+      </span>
+    </div>
+
+    <div class="relative flex items-center justify-between">
+      <span class="font-mono text-xs font-semibold text-ink">{demo.product}</span>
+      <span class:list={['rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold', funnelColors[demo.funnelStage]]}>
+        {demo.funnelStage}
+      </span>
+    </div>
+  </button>
+
+  <!-- Card Body -->
+  <div class="flex flex-1 flex-col">
+    <p class="font-mono text-[11px] font-medium text-ink-subtle">
+      {demo.angleTag} · {demo.formatTag}
+    </p>
+    <h3 class="mt-2 text-lg font-bold leading-snug text-ink">
+      {demo.title}
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+      {demo.summary}
+    </p>
+
+    {showHookNote && (
+      <div class="mt-4 rounded-xl border border-border bg-surface-subtle/70 p-3">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+          0–3s Spoken Hook
+        </p>
+        <p class="mt-1 text-xs leading-relaxed text-ink">
+          {demo.hookLine}
+        </p>
+      </div>
+    )}
+
+    <div class="mt-auto pt-5">
+      <button
+        type="button"
+        data-demo-open={demo.id}
+        class="arrow-nudge inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+      >
+        {demo.hasVideoAsset ? 'Watch Video' : 'View Hook & Beats'}
+        <span class="arrow-icon" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</article>
